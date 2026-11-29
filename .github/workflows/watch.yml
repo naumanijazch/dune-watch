@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write   # lets the run save state.json back to the repository
+  actions: write    # lets the run switch this workflow off after the release
 
 concurrency:
   group: dune-watch   # never run two checks at the same time
@@ -30,7 +31,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check Cue Cinemas
+      - name: Check the cinemas
+        id: check
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
@@ -39,6 +41,7 @@ jobs:
         run: python3 dune_watch.py ${{ (github.event_name == 'workflow_dispatch' && inputs.test) && '--test' || '' }}
 
       - name: Remember what has been seen
+        if: always()   # save progress even when an alert failed to send
         run: |
           if [ -f state.json ]; then
             git config user.name "dune-watch"
@@ -46,3 +49,12 @@ jobs:
             git add state.json
             git diff --cached --quiet || (git commit -m "Update seen showtimes" && git push)
           fi
+
+      # dune_watch.py asks for this once its stop date has passed
+      # (RELEASE_DATE plus STOP_DAYS_AFTER_RELEASE). Turn the workflow
+      # back on from the Actions tab if you change your mind.
+      - name: Switch off after the release
+        if: always() && steps.check.outputs.stop == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable watch.yml --repo "$GITHUB_REPOSITORY"
