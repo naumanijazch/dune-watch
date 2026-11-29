@@ -1,0 +1,30 @@
+{
+  "known": [],
+  "sites": {
+    "Cue Cinemas": {
+      "fails": 0,
+      "alerted": false
+    },
+    "CineStar": {
+      "fails": 0,
+      "alerted": false
+    },
+    "Cinepax Packages Mall": {
+      "fails": 0,
+      "alerted": false
+    },
+    "DHA Cinema": {
+      "fails": 0,
+      "alerted": false
+    }
+  },
+  "stopped": false,
+  "notices": [],
+  "release_dates": {
+    "Cue Cinemas": "2026-12-18",
+    "CineStar": "2026-12-18",
+    "Cinepax Packages Mall (English)": "2026-12-18",
+    "Cinepax Packages Mall (Urdu)": "2026-12-18"
+  },
+  "daily_message": ""
+}
