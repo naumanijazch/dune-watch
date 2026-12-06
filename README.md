@@ -2,6 +2,8 @@
 
 Sends a notification to my phone when a Lahore cinema posts showtimes for *Dune: Part Three*.
 
+> **Stopped on 6 December 2026.** The schedule is switched off, so no checks run. To restart it, put the `schedule` lines back in `.github/workflows/watch.yml` (they are kept there as a comment).
+
 It watches five cinemas:
 
 | Cinema | Website |
